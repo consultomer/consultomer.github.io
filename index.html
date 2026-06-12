@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Omer Abdul Rehman — DevOps Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0A0F1E;
+      --surface:   #111827;
+      --surface2:  #1a2235;
+      --cyan:      #00D4FF;
+      --cyan-dim:  rgba(0,212,255,0.12);
+      --cyan-glow: rgba(0,212,255,0.35);
+      --white:     #F0F4FF;
+      --muted:     #8892A4;
+      --border:    rgba(255,255,255,0.07);
+      --radius:    12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 60px;
+      background: rgba(10,15,30,0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700; font-size: 18px; color: var(--cyan);
+      letter-spacing: -0.5px;
+    }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-size: 13px; font-weight: 500; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--muted); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 120px 60px 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+      pointer-events: none;
+    }
+    .hero-glow {
+      position: absolute; top: 20%; left: 30%;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(0,212,255,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px; color: var(--cyan); letter-spacing: 0.12em;
+      margin-bottom: 20px; position: relative;
+    }
+    .hero-eyebrow::before { content: '> '; opacity: 0.6; }
+    .cursor {
+      display: inline-block; width: 2px; height: 1em;
+      background: var(--cyan); vertical-align: middle; margin-left: 2px;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(52px, 7vw, 96px);
+      font-weight: 700; line-height: 1.02;
+      letter-spacing: -2px;
+      color: var(--white); position: relative;
+      max-width: 900px;
+    }
+    h1 span.accent { color: var(--cyan); }
+
+    .hero-sub {
+      margin-top: 28px;
+      font-size: 18px; color: var(--muted); max-width: 540px;
+      font-weight: 400; line-height: 1.7;
+      position: relative;
+    }
+    .hero-actions {
+      margin-top: 48px; display: flex; gap: 16px; flex-wrap: wrap;
+      position: relative;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 28px; border-radius: 8px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px; font-weight: 600; text-decoration: none;
+      transition: all 0.2s; cursor: pointer; border: none;
+    }
+    .btn-primary {
+      background: var(--cyan); color: #0A0F1E;
+    }
+    .btn-primary:hover { background: #33dcff; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0,212,255,0.3); }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-1px); }
+
+    .hero-stats {
+      margin-top: 80px;
+      display: flex; gap: 60px;
+      position: relative;
+    }
+    .stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 40px; font-weight: 700; color: var(--cyan);
+      letter-spacing: -1px;
+    }
+    .stat-label {
+      font-size: 13px; color: var(--muted); margin-top: 2px;
+      font-weight: 400; max-width: 120px; line-height: 1.4;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 100px 60px; }
+    section + section { border-top: 1px solid var(--border); }
+
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--cyan); margin-bottom: 16px;
+    }
+    h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 700; letter-spacing: -1px;
+      margin-bottom: 60px; max-width: 700px;
+    }
+
+    /* ── EXPERIENCE ── */
+    .timeline { max-width: 860px; }
+    .job {
+      display: grid; grid-template-columns: 200px 1fr;
+      gap: 40px; margin-bottom: 64px;
+    }
+    .job-meta {}
+    .job-period {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px; color: var(--muted); letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+    .job-company {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px; font-weight: 600; color: var(--cyan);
+      text-decoration: none;
+    }
+    .job-body {}
+    .job-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px; font-weight: 700; margin-bottom: 16px;
+    }
+    .job-bullets { list-style: none; }
+    .job-bullets li {
+      font-size: 15px; color: var(--muted); line-height: 1.7;
+      padding-left: 20px; position: relative; margin-bottom: 8px;
+    }
+    .job-bullets li::before {
+      content: '→'; position: absolute; left: 0;
+      color: var(--cyan); font-size: 12px; top: 3px;
+    }
+    .job-bullets li strong { color: var(--white); font-weight: 500; }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--surface); }
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 12px;
+    }
+    .skill-tag {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px; color: var(--muted);
+      cursor: default;
+      transition: all 0.2s;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .skill-tag:hover {
+      border-color: var(--cyan);
+      color: var(--white);
+      background: var(--cyan-dim);
+      box-shadow: 0 0 16px var(--cyan-glow);
+      transform: translateY(-2px);
+    }
+    .skill-tag .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--muted); flex-shrink: 0;
+      transition: background 0.2s;
+    }
+    .skill-tag:hover .dot { background: var(--cyan); }
+    .skills-group { margin-bottom: 48px; }
+    .skills-group-label {
+      font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    /* ── CERTS ── */
+    .cert-list {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px; max-width: 960px;
+    }
+    .cert-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      display: flex; align-items: flex-start; gap: 16px;
+      transition: border-color 0.2s;
+    }
+    .cert-item:hover { border-color: rgba(0,212,255,0.3); }
+    .cert-icon {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: var(--cyan-dim); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+    }
+    .cert-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px; font-weight: 600; line-height: 1.4;
+    }
+    .cert-issuer { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .cert-date { font-size: 11px; color: var(--muted); margin-top: 3px; font-family: 'JetBrains Mono', monospace; }
+
+    .cert-group-label {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px; font-weight: 600; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--muted);
+      margin: 40px 0 16px;
+    }
+    .cert-group-label:first-child { margin-top: 0; }
+
+    /* ── TESTIMONIAL ── */
+    #testimonials { background: var(--surface); }
+    .testimonial-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 40px;
+      max-width: 760px;
+      position: relative;
+    }
+    .testimonial-card::before {
+      content: '"';
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 80px; line-height: 1;
+      color: var(--cyan); opacity: 0.18;
+      position: absolute; top: 16px; left: 28px;
+    }
+    .testimonial-text {
+      font-size: 16px; line-height: 1.8; color: var(--muted);
+      position: relative; z-index: 1;
+    }
+    .testimonial-text strong { color: var(--white); font-weight: 500; }
+    .testimonial-meta {
+      margin-top: 28px; display: flex; align-items: center; gap: 16px;
+    }
+    .testimonial-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--cyan-dim);
+      border: 1px solid rgba(0,212,255,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700; font-size: 16px; color: var(--cyan);
+      flex-shrink: 0;
+    }
+    .testimonial-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600; font-size: 15px;
+    }
+    .testimonial-role { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+    /* ── EDUCATION ── */
+    .edu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      max-width: 560px;
+      display: flex; gap: 24px; align-items: flex-start;
+      transition: border-color 0.2s;
+    }
+    .edu-card:hover { border-color: rgba(0,212,255,0.3); }
+    .edu-icon {
+      width: 48px; height: 48px; border-radius: 10px;
+      background: var(--cyan-dim); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+    }
+    .edu-degree {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 17px; font-weight: 700;
+    }
+    .edu-school { color: var(--cyan); font-size: 14px; margin-top: 4px; font-weight: 500; }
+    .edu-detail { font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+    /* ── CONTACT ── */
+    #contact {
+      text-align: center;
+      background: linear-gradient(135deg, var(--bg) 0%, #0d1628 100%);
+    }
+    #contact h2 { margin: 0 auto 16px; }
+    .contact-sub {
+      color: var(--muted); font-size: 17px; max-width: 440px;
+      margin: 0 auto 48px;
+    }
+    .contact-links {
+      display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;
+    }
+    .contact-link {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 14px 24px; border-radius: 10px;
+      text-decoration: none; color: var(--white);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px; font-weight: 500;
+      transition: all 0.2s;
+    }
+    .contact-link:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 32px 60px;
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px; color: var(--muted);
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--cyan); }
+
+    /* ── AVAILABILITY BADGE ── */
+    .avail-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,212,255,0.08); border: 1px solid rgba(0,212,255,0.25);
+      padding: 6px 14px; border-radius: 100px;
+      font-size: 12px; font-weight: 500; color: var(--cyan);
+      margin-bottom: 36px; position: relative;
+    }
+    .avail-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #00ff88;
+      box-shadow: 0 0 6px #00ff88;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100%{ box-shadow: 0 0 6px #00ff88; }
+      50%{ box-shadow: 0 0 14px #00ff88; }
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      #hero { padding: 100px 24px 60px; }
+      section { padding: 70px 24px; }
+      .job { grid-template-columns: 1fr; gap: 12px; }
+      .hero-stats { gap: 32px; flex-wrap: wrap; }
+      footer { flex-direction: column; gap: 12px; text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cursor, .avail-dot { animation: none; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">OAR</div>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#testimonials">References</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+
+  <div class="avail-badge reveal">
+    <span class="avail-dot"></span>
+    Open to full-time roles in Germany
+  </div>
+
+  <div class="hero-eyebrow reveal">devops.engineer — munich, germany<span class="cursor"></span></div>
+
+  <h1 class="reveal">
+    Omer<br/>Abdul <span class="accent">Rehman</span>
+  </h1>
+
+  <p class="hero-sub reveal">
+    DevOps &amp; Platform Engineer with 4+ years building cloud infrastructure across Azure, GCP, and AWS — CI/CD pipelines, containerised microservices, and infrastructure-as-code at scale.
+  </p>
+
+  <div class="hero-actions reveal">
+    <a href="mailto:omer.ar1@outlook.com" class="btn btn-primary">Get in touch</a>
+    <a href="https://linkedin.com/in/omerarehman" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
+    <a href="https://github.com/consultomer" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+  </div>
+
+  <div class="hero-stats reveal">
+    <div>
+      <div class="stat-num">4+</div>
+      <div class="stat-label">Years of cloud &amp; DevOps experience</div>
+    </div>
+    <div>
+      <div class="stat-num">3</div>
+      <div class="stat-label">Cloud providers mastered</div>
+    </div>
+    <div>
+      <div class="stat-num">30%</div>
+      <div class="stat-label">Incident response time reduced</div>
+    </div>
+    <div>
+      <div class="stat-num">3.30</div>
+      <div class="stat-label">BSc CGPA out of 4.00</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Work history</div>
+  <h2 class="reveal">Where I've shipped</h2>
+
+  <div class="timeline">
+
+    <div class="job reveal">
+      <div class="job-meta">
+        <div class="job-period">Jan 2026 – May 2026</div>
+        <div class="job-company">Petrofab Services</div>
+      </div>
+      <div class="job-body">
+        <div class="job-title">DevOps Engineer</div>
+        <ul class="job-bullets">
+          <li>Designed cloud-native architecture on <strong>Azure</strong> using Container Apps, ACR, Redis, MySQL, Blob Storage, Key Vault, and VNet integration.</li>
+          <li>Built an <strong>AI-powered document analysis pipeline</strong> using Azure OpenAI and Azure Document Intelligence, eliminating manual processing workflows.</li>
+          <li>Developed <strong>FastAPI microservices</strong> with Celery workers and Flower monitoring, using Redis as an async message broker.</li>
+          <li>Implemented <strong>event-driven autoscaling</strong> via KEDA with Redis queue triggers, enabling dynamic scaling under variable load.</li>
+          <li>Built CI/CD pipelines with <strong>Bitbucket Pipelines</strong>: automated Docker builds → ACR → Azure Container Apps.</li>
+          <li>Centralized secret management via <strong>Azure Key Vault</strong>, removing all hardcoded credentials across services.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job reveal">
+      <div class="job-meta">
+        <div class="job-period">Feb 2023 – Jan 2026</div>
+        <a href="https://cywift.com" target="_blank" rel="noopener" class="job-company">Cywift</a>
+      </div>
+      <div class="job-body">
+        <div class="job-title">DevOps Engineer</div>
+        <ul class="job-bullets">
+          <li>Managed CI/CD pipelines with <strong>GitHub Actions &amp; GitLab CI</strong> across multi-cloud environments (GCP, AWS, Azure).</li>
+          <li>Led <strong>full migration lifecycle</strong> across three cloud providers (GCP → AWS → Azure), covering infra, networking, and application layers.</li>
+          <li>Automated infra provisioning with <strong>Terraform</strong> on Azure and AWS, cutting provisioning time significantly.</li>
+          <li>Implemented observability with <strong>Prometheus &amp; Grafana</strong>, reducing mean incident response time by 30%.</li>
+          <li>Developed <strong>Python compliance automation</strong> for NSX-T, vCenter, and ESXi environments, covering ISO 27001, PCI-DSS, NIST, and GDPR.</li>
+          <li>Integrated <strong>Fortigate, F5, and VMware APIs</strong> for automated firewall rule management and security policy enforcement.</li>
+          <li>Deployed full-stack apps (Node.js, React, Flask, TypeScript/MongoDB) with <strong>PM2</strong>, achieving zero-downtime restarts.</li>
+          <li>Migrated self-hosted <strong>GitHub runners to GitLab runners</strong>, improving pipeline reliability and control in on-premises environments.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job reveal">
+      <div class="job-meta">
+        <div class="job-period">Jul 2022 – Feb 2023</div>
+        <div class="job-company">Dione</div>
+      </div>
+      <div class="job-body">
+        <div class="job-title">Linux System Administrator</div>
+        <ul class="job-bullets">
+          <li>Configured <strong>Nginx</strong> as reverse proxy with SSL/TLS hardening, load balancing, and routing for Laravel and Node.js apps.</li>
+          <li>Containerized applications with <strong>Docker &amp; Docker Compose</strong>, reducing deployment errors by 20%.</li>
+          <li>Implemented <strong>Cloudflare DDoS protection</strong> and CDN tuning, cutting average latency by 20%.</li>
+          <li>Built and maintained backend services (Laravel/PHP, MySQL) including PayPal payment gateway and email workflows.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Technical stack</div>
+  <h2 class="reveal">Tools I trust in production</h2>
+
+  <div class="skills-group reveal">
+    <div class="skills-group-label">Cloud</div>
+    <div class="skill-grid">
+      <div class="skill-tag"><span class="dot"></span>Azure</div>
+      <div class="skill-tag"><span class="dot"></span>AWS</div>
+      <div class="skill-tag"><span class="dot"></span>GCP</div>
+    </div>
+  </div>
+
+  <div class="skills-group reveal">
+    <div class="skills-group-label">IaC &amp; Automation</div>
+    <div class="skill-grid">
+      <div class="skill-tag"><span class="dot"></span>Terraform</div>
+      <div class="skill-tag"><span class="dot"></span>Ansible</div>
+      <div class="skill-tag"><span class="dot"></span>Bash</div>
+      <div class="skill-tag"><span class="dot"></span>PowerShell</div>
+      <div class="skill-tag"><span class="dot"></span>Flux</div>
+    </div>
+  </div>
+
+  <div class="skills-group reveal">
+    <div class="skills-group-label">CI/CD</div>
+    <div class="skill-grid">
+      <div class="skill-tag"><span class="dot"></span>GitLab CI</div>
+      <div class="skill-tag"><span class="dot"></span>GitHub Actions</div>
+      <div class="skill-tag"><span class="dot"></span>Bitbucket Pipelines</div>
+    </div>
+  </div>
+
+  <div class="skills-group reveal">
+    <div class="skills-group-label">Containers &amp; Orchestration</div>
+    <div class="skill-grid">
+      <div class="skill-tag"><span class="dot"></span>Docker</div>
+      <div class="skill-tag"><span class="dot"></span>Kubernetes</div>
+      <div class="skill-tag"><span class="dot"></span>Docker Compose</div>
+      <div class="skill-tag"><span class="dot"></span>Azure Container Apps</div>
+      <div class="skill-tag"><span class="dot"></span>KEDA</div>
+      <div class="skill-tag"><span class="dot"></span>Portainer</div>
+    </div>
+  </div>
+
+  <div class="skills-group reveal">
+    <div class="skills-group-label">Observability &amp; AIOps</div>
+    <div class="skill-grid">
+      <div class="skill-tag"><span class="dot"></span>Prometheus</div>
+      <div class="skill-tag"><span class="dot"></span>Grafana</div>
+      <div class="skill-tag"><span class="dot"></span>Azure Monitor</div>
+      <div class="skill-tag"><span class="dot"></span>Datadog</div>
+      <div class="skill-tag"><span class="dot"></span>App Insights</div>
+    </div>
+  </div>
+
+  <div class="skills-group reveal">
+    <div class="skills-group-label">Security &amp; Networking</div>
+    <div class="skill-grid">
+      <div class="skill-tag"><span class="dot"></span>Fortigate API</div>
+      <div class="skill-tag"><span class="dot"></span>VMware NSX-T</div>
+      <div class="skill-tag"><span class="dot"></span>F5 API</div>
+      <div class="skill-tag"><span class="dot"></span>Cloudflare</div>
+      <div class="skill-tag"><span class="dot"></span>WireGuard</div>
+      <div class="skill-tag"><span class="dot"></span>CIS Benchmarks</div>
+      <div class="skill-tag"><span class="dot"></span>Azure Key Vault</div>
+    </div>
+  </div>
+
+  <div class="skills-group reveal">
+    <div class="skills-group-label">Programming</div>
+    <div class="skill-grid">
+      <div class="skill-tag"><span class="dot"></span>Python</div>
+      <div class="skill-tag"><span class="dot"></span>FastAPI</div>
+      <div class="skill-tag"><span class="dot"></span>Flask / Celery</div>
+      <div class="skill-tag"><span class="dot"></span>Node.js</div>
+      <div class="skill-tag"><span class="dot"></span>PHP / Laravel</div>
+      <div class="skill-tag"><span class="dot"></span>TypeScript</div>
+    </div>
+  </div>
+
+  <div class="skills-group reveal">
+    <div class="skills-group-label">AI / LLM Ops</div>
+    <div class="skill-grid">
+      <div class="skill-tag"><span class="dot"></span>Azure OpenAI</div>
+      <div class="skill-tag"><span class="dot"></span>Document Intelligence</div>
+      <div class="skill-tag"><span class="dot"></span>Prompt Engineering</div>
+    </div>
+  </div>
+
+  <div class="skills-group reveal">
+    <div class="skills-group-label">Databases</div>
+    <div class="skill-grid">
+      <div class="skill-tag"><span class="dot"></span>MySQL</div>
+      <div class="skill-tag"><span class="dot"></span>MongoDB</div>
+      <div class="skill-tag"><span class="dot"></span>Redis</div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-label">Credentials</div>
+  <h2 class="reveal">Certifications &amp; Courses</h2>
+
+  <div class="cert-group-label reveal">Professional Certifications</div>
+  <div class="cert-list reveal">
+    <div class="cert-item">
+      <div class="cert-icon">☁️</div>
+      <div>
+        <div class="cert-name">Azure Administrator (AZ-104)</div>
+        <div class="cert-issuer">Linux Academy / Microsoft</div>
+      </div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">🏗️</div>
+      <div>
+        <div class="cert-name">HashiCorp Terraform Associate</div>
+        <div class="cert-issuer">KodeKloud / HashiCorp</div>
+      </div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">🌐</div>
+      <div>
+        <div class="cert-name">CCNA Routing &amp; Switching</div>
+        <div class="cert-issuer">Cisco / Corvit Lahore</div>
+      </div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">💾</div>
+      <div>
+        <div class="cert-name">VMware vSphere &amp; MCSE 2016</div>
+        <div class="cert-issuer">CBT / Corvit</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cert-group-label reveal" style="margin-top:48px;">KodeKloud Course Completions</div>
+  <div class="cert-list reveal">
+    <div class="cert-item">
+      <div class="cert-icon">🤖</div>
+      <div>
+        <div class="cert-name">AIOps Foundations — Monitoring with Prometheus &amp; Grafana</div>
+        <div class="cert-issuer">KodeKloud</div>
+        <div class="cert-date">Apr 2026</div>
+      </div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">🤖</div>
+      <div>
+        <div class="cert-name">AIOps in Practice — Logging &amp; Alerting at Scale</div>
+        <div class="cert-issuer">KodeKloud</div>
+        <div class="cert-date">Apr 2026</div>
+      </div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">🤖</div>
+      <div>
+        <div class="cert-name">Automated Remediation with Python for AIOps</div>
+        <div class="cert-issuer">KodeKloud</div>
+        <div class="cert-date">Apr 2026</div>
+      </div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">🔵</div>
+      <div>
+        <div class="cert-name">AZ900: Microsoft Azure Fundamentals</div>
+        <div class="cert-issuer">KodeKloud</div>
+        <div class="cert-date">Jan 2026</div>
+      </div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">🔧</div>
+      <div>
+        <div class="cert-name">AI Assisted Ansible</div>
+        <div class="cert-issuer">KodeKloud</div>
+        <div class="cert-date">Dec 2025</div>
+      </div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">🐍</div>
+      <div>
+        <div class="cert-name">Python Basics</div>
+        <div class="cert-issuer">KodeKloud</div>
+        <div class="cert-date">Jul 2025</div>
+      </div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">🏗️</div>
+      <div>
+        <div class="cert-name">Terraform Basics Training Course</div>
+        <div class="cert-issuer">KodeKloud</div>
+        <div class="cert-date">Mar 2025</div>
+      </div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">🔀</div>
+      <div>
+        <div class="cert-name">GIT for Beginners</div>
+        <div class="cert-issuer">KodeKloud</div>
+        <div class="cert-date">Oct 2024</div>
+      </div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">🐧</div>
+      <div>
+        <div class="cert-name">The Linux Basics Course</div>
+        <div class="cert-issuer">KodeKloud</div>
+        <div class="cert-date">Jan 2022</div>
+      </div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">📜</div>
+      <div>
+        <div class="cert-name">Shell Scripts for Beginners</div>
+        <div class="cert-issuer">KodeKloud</div>
+        <div class="cert-date">Jan 2022</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cert-group-label reveal" style="margin-top:48px;">Linux Academy</div>
+  <div class="cert-list reveal">
+    <div class="cert-item">
+      <div class="cert-icon">🔶</div>
+      <div>
+        <div class="cert-name">AWS Essentials</div>
+        <div class="cert-issuer">Linux Academy</div>
+        <div class="cert-date">Feb 2020</div>
+      </div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">🔶</div>
+      <div>
+        <div class="cert-name">AWS Concepts</div>
+        <div class="cert-issuer">Linux Academy</div>
+        <div class="cert-date">Feb 2020</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Academic background</div>
+  <h2 class="reveal">Education</h2>
+  <div class="edu-card reveal">
+    <div class="edu-icon">🎓</div>
+    <div>
+      <div class="edu-degree">BSc Software Engineering</div>
+      <div class="edu-school">Virtual University of Pakistan</div>
+      <div class="edu-detail">Apr 2020 – Apr 2024 &nbsp;·&nbsp; CGPA 3.30 / 4.00 &nbsp;·&nbsp; HEC Attested</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-label">References</div>
+  <h2 class="reveal">What colleagues say</h2>
+
+  <div class="testimonial-card reveal">
+    <p class="testimonial-text">
+      Omer has demonstrated <strong>high levels of technical expertise</strong> and made significant contributions to our projects. His ability to integrate complex systems and his forward-thinking approach to technology solutions have been invaluable to our team. His contributions to automating network provisioning and optimizing infrastructure management through various API integrations have not only enhanced our capabilities but have also led to <strong>significant time and cost savings</strong> for the company.
+      <br/><br/>
+      Omer is a dedicated and technically skilled professional with a versatile skill set developed through challenging roles in our organization. He is holding a record of achievements. We are confident that he will continue to demonstrate the same diligence and dedication in all his future endeavors.
+    </p>
+    <div class="testimonial-meta">
+      <div class="testimonial-avatar">AG</div>
+      <div>
+        <div class="testimonial-name">Abuzar Ghafari</div>
+        <div class="testimonial-role">Founder &amp; CEO, Cywift Ltd. · London</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Get in touch</div>
+  <h2 class="reveal">Let's build something</h2>
+  <p class="contact-sub reveal">
+    Available for full-time positions in Germany — on-site, hybrid, or remote. German driving license held.
+  </p>
+  <div class="contact-links reveal">
+    <a href="mailto:omer.ar1@outlook.com" class="contact-link">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+      omer.ar1@outlook.com
+    </a>
+    <a href="https://linkedin.com/in/omerarehman" target="_blank" rel="noopener" class="contact-link">
+      <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      linkedin.com/in/omerarehman
+    </a>
+    <a href="https://github.com/consultomer" target="_blank" rel="noopener" class="contact-link">
+      <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      github.com/consultomer
+    </a>
+    <a href="tel:+4915563133322" class="contact-link">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6.09 6.09l1.95-1.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      +49 155 63133322
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Omer Abdul Rehman</span>
+  <span>Munich, Germany &nbsp;·&nbsp; <a href="https://github.com/consultomer/consultomer.github.io" target="_blank" rel="noopener">View source</a></span>
+</footer>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  els.forEach((el, i) => {
+    el.style.transitionDelay = `${Math.min(i * 50, 350)}ms`;
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
