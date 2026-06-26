@@ -23,25 +23,67 @@
         <li><a href="#testimonials">References</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-      <button class="nav-hamburger" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu">
-        <svg class="icon-menu" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <line x1="3" y1="6" x2="19" y2="6"/><line x1="3" y1="11" x2="19" y2="11"/><line x1="3" y1="16" x2="19" y2="16"/>
+      <button
+        class="nav-hamburger"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <svg
+          class="icon-menu"
+          width="22"
+          height="22"
+          viewBox="0 0 22 22"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <line x1="3" y1="6" x2="19" y2="6" />
+          <line x1="3" y1="11" x2="19" y2="11" />
+          <line x1="3" y1="16" x2="19" y2="16" />
         </svg>
-        <svg class="icon-close" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <line x1="4" y1="4" x2="18" y2="18"/><line x1="18" y1="4" x2="4" y2="18"/>
+        <svg
+          class="icon-close"
+          width="22"
+          height="22"
+          viewBox="0 0 22 22"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <line x1="4" y1="4" x2="18" y2="18" />
+          <line x1="18" y1="4" x2="4" y2="18" />
         </svg>
       </button>
     </nav>
 
     <!-- MOBILE MENU -->
-    <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation" aria-hidden="true">
+    <div
+      class="mobile-menu"
+      id="mobile-menu"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Navigation"
+      aria-hidden="true"
+    >
       <div class="mobile-menu-backdrop"></div>
       <div class="mobile-menu-panel">
         <div class="mobile-menu-header">
           <div class="nav-logo">OAR</div>
           <button class="mobile-menu-close" aria-label="Close navigation">
-            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <line x1="4" y1="4" x2="18" y2="18"/><line x1="18" y1="4" x2="4" y2="18"/>
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 22 22"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <line x1="4" y1="4" x2="18" y2="18" />
+              <line x1="18" y1="4" x2="4" y2="18" />
             </svg>
           </button>
         </div>
@@ -82,8 +124,20 @@
 
       <div class="hero-actions reveal">
         <a href="mailto:omer.ar1@outlook.com" class="btn btn-primary">Get in touch</a>
-        <a href="https://linkedin.com/in/omerarehman" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
-        <a href="https://github.com/consultomer" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+        <a
+          href="https://linkedin.com/in/omerarehman"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-outline"
+          >LinkedIn</a
+        >
+        <a
+          href="https://github.com/consultomer"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-outline"
+          >GitHub</a
+        >
       </div>
 
       <div class="hero-stats reveal">
@@ -107,8 +161,17 @@
 
       <button class="scroll-down" aria-label="Scroll to experience">
         <span class="scroll-down-text">Scroll</span>
-        <svg class="scroll-down-arrow" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-          <polyline points="6 9 12 15 18 9"/>
+        <svg
+          class="scroll-down-arrow"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <polyline points="6 9 12 15 18 9" />
         </svg>
       </button>
     </section>
@@ -116,7 +179,6 @@
     <!-- EXPERIENCE -->
     <section id="experience">
       <div class="section-label">Work history</div>
-      <h2 class="reveal">Where I've shipped</h2>
 
       <div class="timeline">
         <div class="job reveal">
@@ -127,12 +189,30 @@
           <div class="job-body">
             <div class="job-title">DevOps Engineer</div>
             <ul class="job-bullets">
-              <li>Designed cloud-native architecture on <strong>Azure</strong> using Container Apps, ACR, Redis, MySQL, Blob Storage, Key Vault, and VNet integration.</li>
-              <li>Built an <strong>AI-powered document analysis pipeline</strong> using Azure OpenAI and Azure Document Intelligence, eliminating manual processing workflows.</li>
-              <li>Developed <strong>FastAPI microservices</strong> with Celery workers and Flower monitoring, using Redis as an async message broker.</li>
-              <li>Implemented <strong>event-driven autoscaling</strong> via KEDA with Redis queue triggers, enabling dynamic scaling under variable load.</li>
-              <li>Built CI/CD pipelines with <strong>Bitbucket Pipelines</strong>: automated Docker builds → ACR → Azure Container Apps.</li>
-              <li>Centralized secret management via <strong>Azure Key Vault</strong>, removing all hardcoded credentials across services.</li>
+              <li>
+                Designed cloud-native architecture on <strong>Azure</strong> using Container Apps,
+                ACR, Redis, MySQL, Blob Storage, Key Vault, and VNet integration.
+              </li>
+              <li>
+                Built an <strong>AI-powered document analysis pipeline</strong> using Azure OpenAI
+                and Azure Document Intelligence, eliminating manual processing workflows.
+              </li>
+              <li>
+                Developed <strong>FastAPI microservices</strong> with Celery workers and Flower
+                monitoring, using Redis as an async message broker.
+              </li>
+              <li>
+                Implemented <strong>event-driven autoscaling</strong> via KEDA with Redis queue
+                triggers, enabling dynamic scaling under variable load.
+              </li>
+              <li>
+                Built CI/CD pipelines with <strong>Bitbucket Pipelines</strong>: automated Docker
+                builds → ACR → Azure Container Apps.
+              </li>
+              <li>
+                Centralized secret management via <strong>Azure Key Vault</strong>, removing all
+                hardcoded credentials across services.
+              </li>
             </ul>
           </div>
         </div>
@@ -140,23 +220,73 @@
         <div class="job reveal">
           <div class="job-meta">
             <div class="job-period">Feb 2023 – Jan 2026</div>
-            <a href="https://cywift.com" target="_blank" rel="noopener" class="job-company">Cywift</a>
+            <a href="https://cywift.com" target="_blank" rel="noopener" class="job-company"
+              >Cywift</a
+            >
           </div>
           <div class="job-body">
             <div class="job-title">DevOps Engineer</div>
             <ul class="job-bullets">
-              <li>Designed, deployed, and maintained containerized applications using <strong>Docker and Kubernetes</strong>, improving scalability, reliability, and deployment consistency across development and production environments.</li>
-              <li>Built and managed <strong>CI/CD pipelines</strong> using <strong>GitHub Actions, GitLab CI, Jenkins, and Git</strong>, automating build, testing, and deployment processes across multiple projects.</li>
-              <li>Led the <strong>full cloud migration lifecycle</strong> across <strong>GCP, AWS, and Azure</strong>, covering infrastructure, networking, security, and application workloads.</li>
-              <li>Automated infrastructure provisioning and configuration management using <strong>Terraform</strong>, significantly reducing deployment time and manual effort.</li>
-              <li>Administered and maintained <strong>Linux environments</strong> (Ubuntu, CentOS, and RHEL), ensuring high availability, security, and performance.</li>
-              <li>Managed virtualized infrastructure using <strong>VMware vSphere, ESXi, vCenter, and NSX-T</strong>, supporting enterprise datacenter operations and networking.</li>
-              <li>Implemented monitoring and observability solutions using <strong>Prometheus and Grafana</strong>, improving system visibility and reducing incident response time.</li>
-              <li>Developed <strong>Python and Bash automation</strong> solutions for infrastructure management, compliance validation, and operational efficiency across large-scale environments.</li>
-              <li>Created compliance automation frameworks for <strong>NSX-T, vCenter, ESXi, Linux, Cisco, FortiGate, and Palo Alto</strong> environments aligned with <strong>ISO 27001, PCI-DSS, NIST, and GDPR</strong> requirements.</li>
-              <li>Integrated and automated workflows through <strong>FortiGate, F5, VMware, AWS, and Azure APIs</strong>, enabling streamlined security policy enforcement and infrastructure management.</li>
-              <li>Deployed and supported full-stack applications built with <strong>Python (Flask), Node.js, React, TypeScript, and MongoDB</strong>, ensuring reliable and zero-downtime deployments.</li>
-              <li>Collaborated with cross-functional teams and international clients to gather requirements, design solutions, and successfully deliver infrastructure and automation projects.</li>
+              <li>
+                Designed, deployed, and maintained containerized applications using
+                <strong>Docker and Kubernetes</strong>, improving scalability, reliability, and
+                deployment consistency across development and production environments.
+              </li>
+              <li>
+                Built and managed <strong>CI/CD pipelines</strong> using
+                <strong>GitHub Actions, GitLab CI, Jenkins, and Git</strong>, automating build,
+                testing, and deployment processes across multiple projects.
+              </li>
+              <li>
+                Led the <strong>full cloud migration lifecycle</strong> across
+                <strong>GCP, AWS, and Azure</strong>, covering infrastructure, networking, security,
+                and application workloads.
+              </li>
+              <li>
+                Automated infrastructure provisioning and configuration management using
+                <strong>Terraform</strong>, significantly reducing deployment time and manual
+                effort.
+              </li>
+              <li>
+                Administered and maintained <strong>Linux environments</strong> (Ubuntu, CentOS, and
+                RHEL), ensuring high availability, security, and performance.
+              </li>
+              <li>
+                Managed virtualized infrastructure using
+                <strong>VMware vSphere, ESXi, vCenter, and NSX-T</strong>, supporting enterprise
+                datacenter operations and networking.
+              </li>
+              <li>
+                Implemented monitoring and observability solutions using
+                <strong>Prometheus and Grafana</strong>, improving system visibility and reducing
+                incident response time.
+              </li>
+              <li>
+                Developed <strong>Python and Bash automation</strong> solutions for infrastructure
+                management, compliance validation, and operational efficiency across large-scale
+                environments.
+              </li>
+              <li>
+                Created compliance automation frameworks for
+                <strong>NSX-T, vCenter, ESXi, Linux, Cisco, FortiGate, and Palo Alto</strong>
+                environments aligned with
+                <strong>ISO 27001, PCI-DSS, NIST, and GDPR</strong> requirements.
+              </li>
+              <li>
+                Integrated and automated workflows through
+                <strong>FortiGate, F5, VMware, AWS, and Azure APIs</strong>, enabling streamlined
+                security policy enforcement and infrastructure management.
+              </li>
+              <li>
+                Deployed and supported full-stack applications built with
+                <strong>Python (Flask), Node.js, React, TypeScript, and MongoDB</strong>, ensuring
+                reliable and zero-downtime deployments.
+              </li>
+              <li>
+                Collaborated with cross-functional teams and international clients to gather
+                requirements, design solutions, and successfully deliver infrastructure and
+                automation projects.
+              </li>
             </ul>
           </div>
         </div>
@@ -169,10 +299,22 @@
           <div class="job-body">
             <div class="job-title">Linux System Administrator</div>
             <ul class="job-bullets">
-              <li>Configured <strong>Nginx</strong> as reverse proxy with SSL/TLS hardening, load balancing, and routing for Laravel and Node.js apps.</li>
-              <li>Containerized applications with <strong>Docker &amp; Docker Compose</strong>, reducing deployment errors by 20%.</li>
-              <li>Implemented <strong>Cloudflare DDoS protection</strong> and CDN tuning, cutting average latency by 20%.</li>
-              <li>Built and maintained backend services (Laravel/PHP, MySQL) including PayPal payment gateway and email workflows.</li>
+              <li>
+                Configured <strong>Nginx</strong> as reverse proxy with SSL/TLS hardening, load
+                balancing, and routing for Laravel and Node.js apps.
+              </li>
+              <li>
+                Containerized applications with <strong>Docker &amp; Docker Compose</strong>,
+                reducing deployment errors by 20%.
+              </li>
+              <li>
+                Implemented <strong>Cloudflare DDoS protection</strong> and CDN tuning, cutting
+                average latency by 20%.
+              </li>
+              <li>
+                Built and maintained backend services (Laravel/PHP, MySQL) including PayPal payment
+                gateway and email workflows.
+              </li>
             </ul>
           </div>
         </div>
@@ -184,7 +326,14 @@
       <div class="section-label">Technical stack</div>
       <h2 class="reveal">Tools I trust in production</h2>
 
-      <div class="skills-group reveal" style="--tag-accent:#00D4FF;--tag-dim:rgba(0,212,255,0.10);--tag-glow:rgba(0,212,255,0.30)">
+      <div
+        class="skills-group reveal"
+        style="
+          --tag-accent: #00d4ff;
+          --tag-dim: rgba(0, 212, 255, 0.1);
+          --tag-glow: rgba(0, 212, 255, 0.3);
+        "
+      >
         <div class="skills-group-label">Cloud</div>
         <div class="skill-grid">
           <div class="skill-tag"><span class="dot"></span>Azure</div>
@@ -193,7 +342,14 @@
         </div>
       </div>
 
-      <div class="skills-group reveal" style="--tag-accent:#A78BFA;--tag-dim:rgba(167,139,250,0.10);--tag-glow:rgba(167,139,250,0.25)">
+      <div
+        class="skills-group reveal"
+        style="
+          --tag-accent: #a78bfa;
+          --tag-dim: rgba(167, 139, 250, 0.1);
+          --tag-glow: rgba(167, 139, 250, 0.25);
+        "
+      >
         <div class="skills-group-label">IaC &amp; Automation</div>
         <div class="skill-grid">
           <div class="skill-tag"><span class="dot"></span>Terraform</div>
@@ -204,7 +360,14 @@
         </div>
       </div>
 
-      <div class="skills-group reveal" style="--tag-accent:#34D399;--tag-dim:rgba(52,211,153,0.10);--tag-glow:rgba(52,211,153,0.25)">
+      <div
+        class="skills-group reveal"
+        style="
+          --tag-accent: #34d399;
+          --tag-dim: rgba(52, 211, 153, 0.1);
+          --tag-glow: rgba(52, 211, 153, 0.25);
+        "
+      >
         <div class="skills-group-label">CI/CD</div>
         <div class="skill-grid">
           <div class="skill-tag"><span class="dot"></span>GitLab CI</div>
@@ -213,7 +376,14 @@
         </div>
       </div>
 
-      <div class="skills-group reveal" style="--tag-accent:#60A5FA;--tag-dim:rgba(96,165,250,0.10);--tag-glow:rgba(96,165,250,0.25)">
+      <div
+        class="skills-group reveal"
+        style="
+          --tag-accent: #60a5fa;
+          --tag-dim: rgba(96, 165, 250, 0.1);
+          --tag-glow: rgba(96, 165, 250, 0.25);
+        "
+      >
         <div class="skills-group-label">Containers &amp; Orchestration</div>
         <div class="skill-grid">
           <div class="skill-tag"><span class="dot"></span>Docker</div>
@@ -225,7 +395,14 @@
         </div>
       </div>
 
-      <div class="skills-group reveal" style="--tag-accent:#FBBF24;--tag-dim:rgba(251,191,36,0.10);--tag-glow:rgba(251,191,36,0.25)">
+      <div
+        class="skills-group reveal"
+        style="
+          --tag-accent: #fbbf24;
+          --tag-dim: rgba(251, 191, 36, 0.1);
+          --tag-glow: rgba(251, 191, 36, 0.25);
+        "
+      >
         <div class="skills-group-label">Observability &amp; AIOps</div>
         <div class="skill-grid">
           <div class="skill-tag"><span class="dot"></span>Prometheus</div>
@@ -236,7 +413,14 @@
         </div>
       </div>
 
-      <div class="skills-group reveal" style="--tag-accent:#F87171;--tag-dim:rgba(248,113,113,0.10);--tag-glow:rgba(248,113,113,0.25)">
+      <div
+        class="skills-group reveal"
+        style="
+          --tag-accent: #f87171;
+          --tag-dim: rgba(248, 113, 113, 0.1);
+          --tag-glow: rgba(248, 113, 113, 0.25);
+        "
+      >
         <div class="skills-group-label">Security &amp; Networking</div>
         <div class="skill-grid">
           <div class="skill-tag"><span class="dot"></span>Fortigate API</div>
@@ -249,7 +433,14 @@
         </div>
       </div>
 
-      <div class="skills-group reveal" style="--tag-accent:#C084FC;--tag-dim:rgba(192,132,252,0.10);--tag-glow:rgba(192,132,252,0.25)">
+      <div
+        class="skills-group reveal"
+        style="
+          --tag-accent: #c084fc;
+          --tag-dim: rgba(192, 132, 252, 0.1);
+          --tag-glow: rgba(192, 132, 252, 0.25);
+        "
+      >
         <div class="skills-group-label">Programming</div>
         <div class="skill-grid">
           <div class="skill-tag"><span class="dot"></span>Python</div>
@@ -261,7 +452,14 @@
         </div>
       </div>
 
-      <div class="skills-group reveal" style="--tag-accent:#F472B6;--tag-dim:rgba(244,114,182,0.10);--tag-glow:rgba(244,114,182,0.25)">
+      <div
+        class="skills-group reveal"
+        style="
+          --tag-accent: #f472b6;
+          --tag-dim: rgba(244, 114, 182, 0.1);
+          --tag-glow: rgba(244, 114, 182, 0.25);
+        "
+      >
         <div class="skills-group-label">AI / LLM Ops</div>
         <div class="skill-grid">
           <div class="skill-tag"><span class="dot"></span>Azure OpenAI</div>
@@ -270,7 +468,14 @@
         </div>
       </div>
 
-      <div class="skills-group reveal" style="--tag-accent:#22D3EE;--tag-dim:rgba(34,211,238,0.10);--tag-glow:rgba(34,211,238,0.25)">
+      <div
+        class="skills-group reveal"
+        style="
+          --tag-accent: #22d3ee;
+          --tag-dim: rgba(34, 211, 238, 0.1);
+          --tag-glow: rgba(34, 211, 238, 0.25);
+        "
+      >
         <div class="skills-group-label">Databases</div>
         <div class="skill-grid">
           <div class="skill-tag"><span class="dot"></span>MySQL</div>
@@ -289,7 +494,16 @@
       <div class="cert-list reveal">
         <div class="cert-item cert-item--pro">
           <div class="cert-icon">
-            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+            <svg
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+            >
+              <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+            </svg>
           </div>
           <div>
             <div class="cert-name">Azure Administrator (AZ-104)</div>
@@ -298,7 +512,18 @@
         </div>
         <div class="cert-item cert-item--pro">
           <div class="cert-icon">
-            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <svg
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+            >
+              <polygon points="12 2 2 7 12 12 22 7 12 2" />
+              <polyline points="2 17 12 22 22 17" />
+              <polyline points="2 12 12 17 22 12" />
+            </svg>
           </div>
           <div>
             <div class="cert-name">HashiCorp Terraform Associate</div>
@@ -307,7 +532,20 @@
         </div>
         <div class="cert-item cert-item--pro">
           <div class="cert-icon">
-            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <svg
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path
+                d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+              />
+            </svg>
           </div>
           <div>
             <div class="cert-name">CCNA Routing &amp; Switching</div>
@@ -316,7 +554,19 @@
         </div>
         <div class="cert-item cert-item--pro">
           <div class="cert-icon">
-            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><circle cx="6" cy="6" r="1" fill="currentColor"/><circle cx="6" cy="18" r="1" fill="currentColor"/></svg>
+            <svg
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+            >
+              <rect x="2" y="2" width="20" height="8" rx="2" />
+              <rect x="2" y="14" width="20" height="8" rx="2" />
+              <circle cx="6" cy="6" r="1" fill="currentColor" />
+              <circle cx="6" cy="18" r="1" fill="currentColor" />
+            </svg>
           </div>
           <div>
             <div class="cert-name">VMware vSphere &amp; MCSE 2016</div>
@@ -325,21 +575,44 @@
         </div>
       </div>
 
-      <div class="cert-group-label reveal" style="margin-top: 48px">KodeKloud Course Completions</div>
+      <div class="cert-group-label reveal" style="margin-top: 48px">
+        KodeKloud Course Completions
+      </div>
       <div class="cert-list reveal">
         <div class="cert-item cert-item--course">
           <div class="cert-icon">
-            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <svg
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+            >
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+            </svg>
           </div>
           <div>
-            <div class="cert-name">AIOps Foundations — Monitoring with Prometheus &amp; Grafana</div>
+            <div class="cert-name">
+              AIOps Foundations — Monitoring with Prometheus &amp; Grafana
+            </div>
             <div class="cert-issuer">KodeKloud</div>
             <div class="cert-date">Apr 2026</div>
           </div>
         </div>
         <div class="cert-item cert-item--course">
           <div class="cert-icon">
-            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <svg
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+            >
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
           </div>
           <div>
             <div class="cert-name">AIOps in Practice — Logging &amp; Alerting at Scale</div>
@@ -349,7 +622,16 @@
         </div>
         <div class="cert-item cert-item--course">
           <div class="cert-icon">
-            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <svg
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+            >
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            </svg>
           </div>
           <div>
             <div class="cert-name">Automated Remediation with Python for AIOps</div>
@@ -359,7 +641,25 @@
         </div>
         <div class="cert-item cert-item--course">
           <div class="cert-icon">
-            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+            <svg
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+            >
+              <rect x="4" y="4" width="16" height="16" rx="2" />
+              <rect x="9" y="9" width="6" height="6" />
+              <line x1="9" y1="1" x2="9" y2="4" />
+              <line x1="15" y1="1" x2="15" y2="4" />
+              <line x1="9" y1="20" x2="9" y2="23" />
+              <line x1="15" y1="20" x2="15" y2="23" />
+              <line x1="20" y1="9" x2="23" y2="9" />
+              <line x1="20" y1="14" x2="23" y2="14" />
+              <line x1="1" y1="9" x2="4" y2="9" />
+              <line x1="1" y1="14" x2="4" y2="14" />
+            </svg>
           </div>
           <div>
             <div class="cert-name">AZ900: Microsoft Azure Fundamentals</div>
@@ -369,7 +669,18 @@
         </div>
         <div class="cert-item cert-item--course">
           <div class="cert-icon">
-            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            <svg
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
+              />
+            </svg>
           </div>
           <div>
             <div class="cert-name">AI Assisted Ansible</div>
@@ -379,7 +690,17 @@
         </div>
         <div class="cert-item cert-item--course">
           <div class="cert-icon">
-            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <svg
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+            >
+              <polyline points="16 18 22 12 16 6" />
+              <polyline points="8 6 2 12 8 18" />
+            </svg>
           </div>
           <div>
             <div class="cert-name">Python Basics</div>
@@ -389,7 +710,18 @@
         </div>
         <div class="cert-item cert-item--course">
           <div class="cert-icon">
-            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <svg
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+            >
+              <polygon points="12 2 2 7 12 12 22 7 12 2" />
+              <polyline points="2 17 12 22 22 17" />
+              <polyline points="2 12 12 17 22 12" />
+            </svg>
           </div>
           <div>
             <div class="cert-name">Terraform Basics Training Course</div>
@@ -399,7 +731,19 @@
         </div>
         <div class="cert-item cert-item--course">
           <div class="cert-icon">
-            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+            <svg
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+            >
+              <line x1="6" y1="3" x2="6" y2="15" />
+              <circle cx="18" cy="6" r="3" />
+              <circle cx="6" cy="18" r="3" />
+              <path d="M18 9a9 9 0 0 1-9 9" />
+            </svg>
           </div>
           <div>
             <div class="cert-name">GIT for Beginners</div>
@@ -409,7 +753,17 @@
         </div>
         <div class="cert-item cert-item--course">
           <div class="cert-icon">
-            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            <svg
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+            >
+              <polyline points="4 17 10 11 4 5" />
+              <line x1="12" y1="19" x2="20" y2="19" />
+            </svg>
           </div>
           <div>
             <div class="cert-name">The Linux Basics Course</div>
@@ -419,7 +773,17 @@
         </div>
         <div class="cert-item cert-item--course">
           <div class="cert-icon">
-            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            <svg
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+            >
+              <polyline points="4 17 10 11 4 5" />
+              <line x1="12" y1="19" x2="20" y2="19" />
+            </svg>
           </div>
           <div>
             <div class="cert-name">Shell Scripts for Beginners</div>
@@ -433,7 +797,16 @@
       <div class="cert-list reveal">
         <div class="cert-item cert-item--academy">
           <div class="cert-icon">
-            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+            <svg
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+            >
+              <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+            </svg>
           </div>
           <div>
             <div class="cert-name">AWS Essentials</div>
@@ -443,7 +816,16 @@
         </div>
         <div class="cert-item cert-item--academy">
           <div class="cert-icon">
-            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+            <svg
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+            >
+              <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+            </svg>
           </div>
           <div>
             <div class="cert-name">AWS Concepts</div>
@@ -460,7 +842,17 @@
       <h2 class="reveal">Education</h2>
       <div class="edu-card reveal">
         <div class="edu-icon">
-          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          <svg
+            width="24"
+            height="24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            viewBox="0 0 24 24"
+          >
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+            <path d="M6 12v5c3 3 9 3 12 0v-5" />
+          </svg>
         </div>
         <div>
           <div class="edu-degree">BSc Software Engineering</div>
@@ -511,27 +903,59 @@
       </p>
       <div class="contact-links reveal">
         <a href="mailto:omer.ar1@outlook.com" class="contact-link">
-          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <rect x="2" y="4" width="20" height="16" rx="2" /><path d="m2 7 10 7 10-7" />
+          <svg
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="m2 7 10 7 10-7" />
           </svg>
           omer.ar1@outlook.com
         </a>
-        <a href="https://linkedin.com/in/omerarehman" target="_blank" rel="noopener" class="contact-link">
+        <a
+          href="https://linkedin.com/in/omerarehman"
+          target="_blank"
+          rel="noopener"
+          class="contact-link"
+        >
           <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-            <rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
+            <path
+              d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+            />
+            <rect x="2" y="9" width="4" height="12" />
+            <circle cx="4" cy="4" r="2" />
           </svg>
           linkedin.com/in/omerarehman
         </a>
-        <a href="https://github.com/consultomer" target="_blank" rel="noopener" class="contact-link">
+        <a
+          href="https://github.com/consultomer"
+          target="_blank"
+          rel="noopener"
+          class="contact-link"
+        >
           <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+            <path
+              d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+            />
           </svg>
           github.com/consultomer
         </a>
         <a href="tel:+4915563133322" class="contact-link">
-          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6.09 6.09l1.95-1.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          <svg
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6.09 6.09l1.95-1.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+            />
           </svg>
           +49 155 63133322
         </a>
@@ -541,15 +965,29 @@
     <!-- FOOTER -->
     <footer>
       <span>© 2026 Omer Abdul Rehman</span>
-      <span>Munich, Germany &nbsp;·&nbsp;
-        <a href="https://github.com/consultomer/consultomer.github.io" target="_blank" rel="noopener">View source</a>
+      <span
+        >Munich, Germany &nbsp;·&nbsp;
+        <a
+          href="https://github.com/consultomer/consultomer.github.io"
+          target="_blank"
+          rel="noopener"
+          >View source</a
+        >
       </span>
     </footer>
 
     <!-- SCROLL TO TOP -->
     <button class="scroll-top" aria-label="Scroll to top">
-      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-        <polyline points="18 15 12 9 6 15"/>
+      <svg
+        width="18"
+        height="18"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <polyline points="18 15 12 9 6 15" />
       </svg>
     </button>
 
